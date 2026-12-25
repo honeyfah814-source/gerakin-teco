@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GERAKIN — Anatomi 10 Detik Olahraga</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* ============ RESET & BASE ============ */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  :root {
+    --bg-0: #07071a;
+    --bg-1: #12092b;
+    --bg-2: #1a0b3d;
+    --neon-pink: #c2567a;
+    --neon-orange: #e0a63a;
+    --neon-yellow: #ffd23f;
+    --neon-cyan: #d9829c;
+    --neon-purple: #a9628c;
+    --neon-lime: #c9942c;
+    --text: #f5f3ff;
+    --text-dim: #b8b2d6;
+    --glass: rgba(255, 255, 255, 0.06);
+    --glass-brd: rgba(255, 255, 255, 0.12);
+    --grad-main: linear-gradient(135deg, #c2567a 0%, #e0a63a 40%, #ffd23f 100%);
+    --grad-cool: linear-gradient(135deg, #d9829c 0%, #a9628c 50%, #c2567a 100%);
+    --grad-fire: linear-gradient(135deg, #e0a63a 0%, #c2567a 100%);
+    --grad-energy: linear-gradient(135deg, #c9942c 0%, #d9829c 100%);
+  }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--text);
+    background: var(--bg-0);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  /* ============ ANIMATED BACKGROUND ============ */
+  .bg-mesh {
+    position: fixed; inset: 0; z-index: -2;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(255,45,149,0.25) 0%, transparent 45%),
+      radial-gradient(circle at 85% 30%, rgba(0,229,255,0.22) 0%, transparent 45%),
+      radial-gradient(circle at 50% 85%, rgba(157,78,221,0.25) 0%, transparent 50%),
+      radial-gradient(circle at 20% 90%, rgba(255,122,26,0.18) 0%, transparent 40%),
+      linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 50%, var(--bg-2) 100%);
+    animation: meshShift 18s ease-in-out infinite alternate;
+  }
+  @keyframes meshShift {
+    0%   { filter: hue-rotate(0deg) brightness(1); }
+    50%  { filter: hue-rotate(25deg) brightness(1.1); }
+    100% { filter: hue-rotate(-15deg) brightness(0.95); }
+  }
+  #particleCanvas {
+    position: fixed; inset: 0; z-index: -1;
+    pointer-events: none;
+  }
+
+  /* ============ GRID OVERLAY ============ */
+  .grid-overlay {
+    position: fixed; inset: 0; z-index: -1;
+    background-image:
+      linear-gradient(rgba(157,78,221,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+    pointer-events: none;
+  }
+
+  /* ============ LAYOUT ============ */
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 2rem 1.2rem 4rem; position: relative; }
+
+  /* ============ NAV ============ */
+  nav.topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 1.5rem;
+    background: rgba(10, 10, 30, 0.6);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--glass-brd);
+    border-radius: 18px;
+    position: sticky; top: 1rem; z-index: 50;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+  .logo {
+    font-weight: 900; font-size: 1.4rem; letter-spacing: 2px;
+    background: var(--grad-main);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 30px rgba(255,45,149,0.4);
+    animation: logoPulse 3s ease-in-out infinite;
+  }
+  @keyframes logoPulse {
+    0%,100% { filter: drop-shadow(0 0 8px rgba(255,45,149,0.6)); }
+    50%     { filter: drop-shadow(0 0 20px rgba(0,229,255,0.8)); }
+  }
+  .nav-links { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .nav-links a {
+    color: var(--text-dim); text-decoration: none;
+    padding: 0.4rem 0.8rem; border-radius: 10px;
+    font-size: 0.85rem; font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+    position: relative;
+  }
+  .nav-links a:hover {
+    color: var(--text);
+    background: var(--glass);
+    transform: translateY(-2px);
+    text-shadow: 0 0 12px rgba(0,229,255,0.8);
+  }
+  .sound-btn {
+    background: var(--grad-cool); border: none; color: white;
+    padding: 0.5rem 1rem; border-radius: 10px;
+    font-weight: 700; cursor: pointer; font-size: 0.85rem;
+    box-shadow: 0 4px 20px rgba(157,78,221,0.4);
+    transition: transform 0.2s;
+  }
+  .sound-btn:hover { transform: scale(1.05); }
+
+  /* ============ HERO ============ */
+  .hero {
+    text-align: center; padding: 4rem 1rem 3rem;
+    position: relative;
+  }
+  .hero-badge {
+    display: inline-block;
+    padding: 0.4rem 1rem; border-radius: 999px;
+    background: var(--glass); border: 1px solid var(--glass-brd);
+    font-size: 0.8rem; color: var(--neon-cyan);
+    letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    animation: badgeFloat 4s ease-in-out infinite;
+  }
+  @keyframes badgeFloat {
+    0%,100% { transform: translateY(0); box-shadow: 0 0 20px rgba(0,229,255,0.3); }
+    50%     { transform: translateY(-6px); box-shadow: 0 0 30px rgba(0,229,255,0.6); }
+  }
+  .hero h1 {
+    font-size: clamp(2.2rem, 6vw, 4.5rem);
+    font-weight: 900; line-height: 1.1;
+    margin-bottom: 1rem;
+    background: var(--grad-main);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 30px rgba(255,45,149,0.4));
+    animation: titleShine 5s linear infinite;
+    background-size: 200% 200%;
+  }
+  @keyframes titleShine {
+    0%   { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
+  .hero p {
+    color: var(--text-dim); max-width: 680px; margin: 0 auto;
+    font-size: 1.05rem;
+  }
+  .typing-line {
+    font-family: 'Courier New', monospace;
+    color: var(--neon-lime);
+    margin-top: 1.2rem;
+    font-size: 0.95rem;
+  }
+  .typing-line::after {
+    content: '▊'; animation: blink 1s step-end infinite;
+    color: var(--neon-pink);
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* ============ SECTION ============ */
+  section {
+    margin: 3rem 0;
+    padding: 2rem;
+    background: var(--glass);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--glass-brd);
+    border-radius: 24px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  section.visible { opacity: 1; transform: translateY(0); }
+  section::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--grad-main);
+    background-size: 200% 100%;
+    animation: barSlide 4s linear infinite;
+  }
+  @keyframes barSlide {
+    0% { background-position: 0% 0; }
+    100% { background-position: 200% 0; }
+  }
+  .section-num {
+    display: inline-block;
+    font-family: 'Courier New', monospace;
+    font-size: 0.8rem;
+    color: var(--neon-cyan);
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--neon-cyan);
+    border-radius: 6px;
+    margin-bottom: 0.8rem;
+    letter-spacing: 2px;
+    box-shadow: 0 0 12px rgba(0,229,255,0.3);
+  }
+  section h2 {
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    font-weight: 800;
+    margin-bottom: 0.4rem;
+    background: var(--grad-cool);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+  }
+  section .sub {
+    color: var(--text-dim); margin-bottom: 1.5rem;
+  }
+
+  /* ============ SPORT PICKER ============ */
+  .sport-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 0.8rem;
+    margin: 1.5rem 0;
+  }
+  .sport-btn {
+    padding: 1.2rem 0.5rem;
+    background: var(--glass);
+    border: 1px solid var(--glass-brd);
+    border-radius: 14px;
+    color: var(--text);
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+    position: relative;
+    overflow: hidden;
+  }
+  .sport-btn .emoji { font-size: 1.8rem; display: block; margin-bottom: 0.4rem; }
+  .sport-btn::after {
+    content: ''; position: absolute; inset: 0;
+    background: var(--grad-main);
+    opacity: 0; transition: opacity 0.3s;
+    z-index: -1;
+  }
+  .sport-btn:hover {
+    transform: translateY(-4px) scale(1.03);
+    border-color: var(--neon-pink);
+    box-shadow: 0 10px 30px rgba(255,45,149,0.3);
+  }
+  .sport-btn.active {
+    background: var(--grad-main);
+    border-color: transparent;
+    box-shadow: 0 0 30px rgba(255,45,149,0.5);
+    transform: translateY(-2px);
+  }
+
+  /* ============ PHASE TIMELINE ============ */
+  .focus-card {
+    background: linear-gradient(135deg, rgba(255,45,149,0.1), rgba(0,229,255,0.1));
+    border: 1px solid var(--glass-brd);
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .focus-card h3 {
+    font-size: 1.4rem; margin-bottom: 0.5rem;
+    color: var(--neon-yellow);
+  }
+  .stats-row {
+    display: flex; gap: 1rem; margin: 1rem 0; flex-wrap: wrap;
+  }
+  .stat-pill {
+    flex: 1; min-width: 140px;
+    padding: 1rem;
+    background: rgba(0,0,0,0.3);
+    border-radius: 12px;
+    border-left: 3px solid var(--neon-cyan);
+  }
+  .stat-pill .num {
+    font-size: 1.8rem; font-weight: 900;
+    background: var(--grad-energy);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+  }
+  .stat-pill .lbl { font-size: 0.8rem; color: var(--text-dim); }
+
+  .phase-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  .phase-tab {
+    padding: 0.8rem 0.4rem;
+    background: var(--glass);
+    border: 1px solid var(--glass-brd);
+    border-radius: 10px;
+    color: var(--text-dim);
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: all 0.3s;
+    text-align: center;
+  }
+  .phase-tab .t { display: block; font-size: 0.7rem; color: var(--neon-cyan); margin-bottom: 0.2rem; }
+  .phase-tab:hover { color: var(--text); border-color: var(--neon-purple); }
+  .phase-tab.active {
+    background: var(--grad-cool);
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 0 20px rgba(157,78,221,0.5);
+  }
+  .phase-content {
+    padding: 1.5rem;
+    background: rgba(0,0,0,0.3);
+    border-radius: 14px;
+    border: 1px solid var(--glass-brd);
+    min-height: 120px;
+    transition: all 0.4s;
+    animation: fadeInUp 0.5s ease;
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .phase-content h4 {
+    color: var(--neon-orange); margin-bottom: 0.5rem;
+  }
+
+  /* ============ SIMULATION PROGRESS BAR ============ */
+  .sim-progress-wrap {
+    margin-top: 1.2rem;
+    margin-bottom: 0.5rem;
+  }
+  .sim-progress-head {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 0.4rem;
+    font-size: 0.8rem;
+    font-family: 'Courier New', monospace;
+  }
+  .sim-progress-label {
+    color: var(--neon-cyan);
+    letter-spacing: 1px;
+  }
+  .sim-progress-time {
+    color: var(--neon-yellow);
+    font-weight: 700;
+    text-shadow: 0 0 8px rgba(255,210,63,0.5);
+  }
+  .sim-progress {
+    position: relative;
+    width: 100%;
+    height: 10px;
+    background: rgba(0,0,0,0.4);
+    border: 1px solid var(--glass-brd);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .sim-progress-fill {
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    width: 0%;
+    background: var(--grad-main);
+    background-size: 200% 100%;
+    border-radius: 999px;
+    box-shadow: 0 0 12px rgba(255,45,149,0.6), 0 0 20px rgba(255,122,26,0.4);
+    transition: width 0.1s linear;
+    animation: progressShine 2s linear infinite;
+  }
+  @keyframes progressShine {
+    0%   { background-position: 0% 0; }
+    100% { background-position: 200% 0; }
+  }
+  .sim-progress-fill::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 20px; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6));
+    filter: blur(2px);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .sim-progress.running .sim-progress-fill::after {
+    opacity: 1;
+    animation: headGlow 1.2s ease-in-out infinite;
+  }
+  @keyframes headGlow {
+    0%,100% { opacity: 0.4; }
+    50%     { opacity: 1; }
+  }
+  /* Phase tick marks on progress bar */
+  .sim-progress-ticks {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+  }
+  .sim-progress-ticks span {
+    position: absolute;
+    top: -2px; bottom: -2px;
+    width: 2px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 2px;
+  }
+
+  .play-btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.8rem 1.5rem;
+    background: var(--grad-fire);
+    border: none; border-radius: 12px;
+    color: white; font-weight: 700;
+    cursor: pointer; margin-top: 1rem;
+    box-shadow: 0 6px 24px rgba(255,122,26,0.4);
+    transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .play-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(255,122,26,0.6); }
+  .play-btn::before {
+    content: ''; position: absolute; top: 50%; left: 50%;
+    width: 0; height: 0; border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    transform: translate(-50%,-50%);
+    transition: width 0.6s, height 0.6s;
+  }
+  .play-btn:active::before { width: 300px; height: 300px; }
+
+  /* ============ RADAR ============ */
+  .radar-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    align-items: center;
+  }
+  @media (max-width: 768px) { .radar-wrap { grid-template-columns: 1fr; } }
+  .radar-svg {
+    width: 100%; max-width: 400px; margin: 0 auto;
+    filter: drop-shadow(0 0 20px rgba(0,229,255,0.3));
+  }
+  .radar-polygon {
+    transition: all 0.6s cubic-bezier(0.4,0,0.2,1);
+  }
+  .compare-toggle {
+    display: flex; align-items: center; gap: 0.8rem;
+    margin-bottom: 1rem;
+  }
+  .switch {
+    position: relative; width: 50px; height: 26px;
+    background: var(--glass); border-radius: 999px;
+    cursor: pointer; border: 1px solid var(--glass-brd);
+    transition: all 0.3s;
+  }
+  .switch::after {
+    content: ''; position: absolute; top: 2px; left: 2px;
+    width: 20px; height: 20px; border-radius: 50%;
+    background: var(--text-dim);
+    transition: all 0.3s;
+  }
+  .switch.on { background: var(--grad-main); }
+  .switch.on::after { left: 26px; background: white; box-shadow: 0 0 10px white; }
+
+  /* ============ REFLEX ============ */
+  .reflex-box {
+    padding: 3rem 1rem;
+    background: rgba(0,0,0,0.4);
+    border: 2px dashed var(--glass-brd);
+    border-radius: 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    min-height: 200px;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+  }
+  .reflex-box:hover { border-color: var(--neon-cyan); }
+  .reflex-box.waiting {
+    background: linear-gradient(135deg, rgba(255,45,149,0.2), rgba(157,78,221,0.2));
+    border-style: solid;
+    animation: pulseWait 1.5s ease-in-out infinite;
+  }
+  @keyframes pulseWait {
+    0%,100% { box-shadow: 0 0 20px rgba(255,45,149,0.3); }
+    50%     { box-shadow: 0 0 40px rgba(255,45,149,0.7); }
+  }
+  .reflex-box.go {
+    background: var(--grad-energy);
+    border-style: solid; border-color: var(--neon-lime);
+    animation: goFlash 0.3s ease;
+  }
+  @keyframes goFlash {
+    0% { transform: scale(0.98); }
+    100% { transform: scale(1); }
+  }
+  .reflex-time {
+    font-size: 3rem; font-weight: 900;
+    background: var(--grad-main);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+  }
+
+  /* ============ MYTH CARDS ============ */
+  .myth-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+  .flip-card {
+    perspective: 1200px;
+    height: 240px;
+    cursor: pointer;
+  }
+  .flip-inner {
+    position: relative; width: 100%; height: 100%;
+    transition: transform 0.8s cubic-bezier(0.4,0,0.2,1);
+    transform-style: preserve-3d;
+  }
+  .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+  .flip-face {
+    position: absolute; inset: 0;
+    border-radius: 16px;
+    padding: 1.5rem;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    display: flex; flex-direction: column; justify-content: space-between;
+    border: 1px solid var(--glass-brd);
+  }
+  .flip-front {
+    background: linear-gradient(135deg, rgba(255,45,149,0.15), rgba(157,78,221,0.15));
+  }
+  .flip-back {
+    background: linear-gradient(135deg, rgba(0,229,255,0.15), rgba(124,255,107,0.15));
+    transform: rotateY(180deg);
+  }
+  .flip-label {
+    font-size: 0.75rem; letter-spacing: 2px;
+    color: var(--neon-pink); font-weight: 700;
+  }
+  .flip-back .flip-label { color: var(--neon-lime); }
+  .flip-text { font-size: 0.95rem; line-height: 1.5; }
+  .flip-hint { font-size: 0.75rem; color: var(--text-dim); }
+
+  /* ============ TIMER ============ */
+  .timer-wrap {
+    display: flex; flex-direction: column; align-items: center; gap: 1.5rem;
+  }
+  .timer-dur {
+    display: flex; gap: 0.5rem; margin-bottom: 1rem;
+  }
+  .dur-btn {
+    padding: 0.6rem 1.2rem;
+    background: var(--glass); border: 1px solid var(--glass-brd);
+    border-radius: 10px; color: var(--text);
+    cursor: pointer; font-weight: 600;
+    transition: all 0.3s;
+  }
+  .dur-btn.active {
+    background: var(--grad-cool); border-color: transparent;
+    box-shadow: 0 0 20px rgba(157,78,221,0.5);
+  }
+  .timer-circle {
+    position: relative; width: 240px; height: 240px;
+  }
+  .timer-circle svg { transform: rotate(-90deg); width: 100%; height: 100%; }
+  .timer-bg { stroke: rgba(255,255,255,0.1); }
+  .timer-fg {
+    stroke: url(#timerGrad);
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1s linear;
+    filter: drop-shadow(0 0 10px rgba(0,229,255,0.6));
+  }
+  .timer-display {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+  }
+  .timer-time {
+    font-size: 3rem; font-weight: 900;
+    font-family: 'Courier New', monospace;
+    background: var(--grad-cool);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+  }
+  .timer-status { font-size: 0.85rem; color: var(--text-dim); }
+  .timer-btns { display: flex; gap: 0.8rem; }
+  .tbtn {
+    padding: 0.7rem 1.5rem;
+    border: none; border-radius: 10px;
+    color: white; font-weight: 700;
+    cursor: pointer; transition: all 0.3s;
+  }
+  .tbtn.start { background: var(--grad-fire); box-shadow: 0 4px 16px rgba(255,122,26,0.4); }
+  .tbtn.reset { background: var(--glass); border: 1px solid var(--glass-brd); }
+  .tbtn:hover { transform: translateY(-2px); }
+
+  /* ============ QUIZ ============ */
+  .quiz-q {
+    padding: 1.2rem;
+    background: rgba(0,0,0,0.3);
+    border-radius: 14px;
+    margin-bottom: 1rem;
+    border: 1px solid var(--glass-brd);
+  }
+  .quiz-q p { font-weight: 600; margin-bottom: 0.8rem; }
+  .quiz-opts { display: grid; gap: 0.5rem; }
+  .quiz-opt {
+    padding: 0.7rem 1rem;
+    background: var(--glass); border: 1px solid var(--glass-brd);
+    border-radius: 10px; cursor: pointer;
+    transition: all 0.3s;
+    text-align: left; color: var(--text);
+  }
+  .quiz-opt:hover { border-color: var(--neon-cyan); transform: translateX(4px); }
+  .quiz-opt.correct {
+    background: linear-gradient(135deg, rgba(124,255,107,0.2), rgba(0,229,255,0.2));
+    border-color: var(--neon-lime);
+    animation: correctPop 0.5s ease;
+  }
+  .quiz-opt.wrong {
+    background: linear-gradient(135deg, rgba(255,45,149,0.2), rgba(255,122,26,0.2));
+    border-color: var(--neon-pink);
+    animation: shake 0.4s ease;
+  }
+  @keyframes correctPop {
+    0%,100% { transform: scale(1); }
+    50%     { transform: scale(1.03); }
+  }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+
+  /* ============ FOOTER ============ */
+  footer {
+    text-align: center; padding: 2rem 1rem;
+    color: var(--text-dim); font-size: 0.85rem;
+    border-top: 1px solid var(--glass-brd);
+    margin-top: 3rem;
+  }
+  footer .glow {
+    background: var(--grad-main);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent; font-weight: 800;
+  }
+  .back-top {
+    display: inline-block; margin-top: 1rem;
+    color: var(--neon-cyan); text-decoration: none;
+    padding: 0.5rem 1rem; border: 1px solid var(--neon-cyan);
+    border-radius: 10px; transition: all 0.3s;
+  }
+  .back-top:hover {
+    background: var(--neon-cyan); color: var(--bg-0);
+    box-shadow: 0 0 20px var(--neon-cyan);
+  }
+
+  /* ============ SCROLLBAR ============ */
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: var(--bg-0); }
+  ::-webkit-scrollbar-thumb {
+    background: var(--grad-cool); border-radius: 10px;
+  }
+
+  /* ============ CURSOR GLOW ============ */
+  .cursor-glow {
+    position: fixed; width: 400px; height: 400px;
+    border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle, rgba(255,45,149,0.15) 0%, transparent 60%);
+    transform: translate(-50%, -50%);
+    z-index: 1; mix-blend-mode: screen;
+    transition: opacity 0.3s;
+  }
+
+  section{scroll-margin-top:100px}
+  .info{font-size:.9rem;color:var(--text-dim);margin:.5rem 0}
+  .info a{color:var(--neon-cyan)}
+  #age{width:100%;accent-color:var(--neon-pink)}
+  .steps details{background:rgba(0,0,0,.3);border-radius:12px;padding:.9rem 1rem;margin-top:.5rem}
+  .steps summary{cursor:pointer;font-weight:700;color:var(--neon-yellow)}
+  .move{font-size:1.2rem;font-weight:700;text-align:center;color:var(--neon-lime)}
+  .why{font-weight:400!important;font-size:.9rem;margin:.7rem 0 0!important;color:var(--text-dim)}
+  #scrollBar{position:fixed;top:0;left:0;height:4px;width:100%;background:var(--grad-main);transform-origin:left;transform:scaleX(0);z-index:99}
+  .nav-links a.on{background:var(--glass);color:var(--neon-cyan)}
+  :focus-visible{outline:3px solid var(--neon-cyan);outline-offset:3px}
+  @media(max-width:600px){nav.topbar{position:sticky;top:.5rem;display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));align-items:center;gap:.2rem;padding:.4rem}nav.topbar .logo{font-size:min(.8rem,3.4vw);letter-spacing:0;text-align:center}nav.topbar .nav-links{display:contents}nav.topbar .nav-links a{padding:.45rem 0;font-size:min(.78rem,3.3vw);text-align:center}.phase-tabs{grid-template-columns:repeat(2,1fr)!important}section{padding:1.2rem;scroll-margin-top:140px}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#particleCanvas,.cursor-glow{display:none}}
+
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.7rem 0}
+  .arena{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:center}
+  @media(max-width:768px){.arena{grid-template-columns:1fr}}
+  #man{width:100%;max-width:400px;margin:auto;display:block;background:radial-gradient(circle,#2a1458,#0b0820);border-radius:24px}
+  #mins{width:5rem;padding:.4rem;border-radius:8px;background:#12092b;color:#fff;border:1px solid var(--glass-brd)}
+  .big{font-size:3.5rem;font-weight:900;color:var(--neon-cyan);font-variant-numeric:tabular-nums}
+  .bar{height:10px;background:#0005;border-radius:9px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--grad-main)}
+  .credit{font-weight:800;color:var(--neon-yellow)!important;margin:.8rem auto}
+
+  /* ===== TEMA KUNING & PINK LEMBUT ===== */
+  :root{--bg-0:#fff8e1;--text:#43283a;--text-dim:#76586a;--glass:rgba(255,255,255,.62);--glass-brd:rgba(160,90,115,.2);
+    --neon-pink:#b0456a;--neon-orange:#a9621f;--neon-yellow:#8c6211;--neon-cyan:#9c3f68;--neon-lime:#80600d;--neon-purple:#8a4a73;
+    --grad-main:linear-gradient(135deg,#b84c70,#b57f22);--grad-cool:linear-gradient(135deg,#8a4a73,#b84c70);--grad-fire:var(--grad-main);--grad-energy:var(--grad-cool)}
+  body{font-family:'Jost',system-ui,sans-serif}
+  h1,h2,h3,.logo{font-family:'Cormorant Garamond',Georgia,serif;letter-spacing:.3px}
+  .bg-mesh{background:linear-gradient(160deg,#fff6d2,#fde5ec 55%,#fff1c9);background-size:200% 200%;animation:drift 16s ease-in-out infinite alternate}
+  @keyframes drift{to{background-position:100% 100%}}
+  .grid-overlay,.cursor-glow,.emoji,.hero-badge,.typing-line{display:none!important}
+  .hero h1,.logo{filter:none;animation:none}
+  nav.topbar{background:rgba(255,250,235,.85);box-shadow:0 8px 30px rgba(120,60,85,.1)}
+  section{box-shadow:0 18px 50px rgba(120,60,85,.1);border-radius:18px}
+  .focus-card,.phase-content,.stat-pill,.quiz-q,.steps details,.reflex-box,.sim-progress,.bar{background:rgba(255,255,255,.7)}
+  #mins{background:#fff;color:var(--text)}
+  .timer-bg{stroke:rgba(98,64,95,.15)}
+  .dur-btn.active,.sport-btn.active,.phase-tab.active,.tbtn.start,.phase-tab.active .t{color:#fff}
+  .dur-btn,.sport-btn{transition:transform .35s,box-shadow .35s}
+  .dur-btn:hover,.sport-btn:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(150,70,100,.18)}
+  #man{background:none;box-shadow:0 24px 50px rgba(120,60,85,.22);transition:transform .25s}
+  .radar-polygon{transform-origin:200px 200px;animation:grow .9s cubic-bezier(.2,.8,.2,1)}
+  @keyframes grow{from{transform:scale(.1) rotate(-30deg);opacity:0}}
+  .phase-content>*{animation:fadeInUp .6s both}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+  /* tombol yang jelas terbaca */
+  .tbtn.reset{background:linear-gradient(135deg,#fff0b8,#fbd5e1);color:#5a2a42;border:1px solid #c98aa0;box-shadow:0 4px 14px rgba(150,70,100,.14)}
+  .tbtn.reset:hover{box-shadow:0 8px 20px rgba(150,70,100,.25)}
+  .tbtn.start{color:#fff}
+  .reflex-box.go{background:#22c55e;border-color:#15803d}
+  /* garis pembatas tombol pilihan olahraga di mobile */
+  @media(max-width:768px),(pointer:coarse){#exList .dur-btn{border:1px solid #767676;border-radius:4px}}
+  .flip-card{height:280px}
+  .flip-front{background:linear-gradient(135deg,#fff5cc,#fde3eb)}
+  .flip-back{background:linear-gradient(135deg,#fde3eb,#fff5cc)}
+  .flip-hint a{color:#8a3459;font-weight:700}
+
+  /* ===== EFEK MENCOLOK & ELEGAN ===== */
+  .aurora{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+  .aurora i{position:absolute;width:55vmax;height:55vmax;border-radius:50%;filter:blur(50px);opacity:.75;animation:float 11s ease-in-out infinite alternate}
+  .aurora i:nth-child(1){background:#ffb6cd;left:-20vmax;top:-15vmax}
+  .aurora i:nth-child(2){background:#ffe27a;right:-20vmax;top:5vh;animation-duration:14s;animation-delay:-4s}
+  .aurora i:nth-child(3){background:#f9a8c4;left:25vw;bottom:-30vmax;animation-duration:17s}
+  .aurora i:nth-child(4){background:#ffeb9c;left:30vw;top:20vh;width:30vmax;height:30vmax;animation-duration:9s}
+  @keyframes float{50%{transform:translate(14vw,10vh) scale(1.25)}100%{transform:translate(-10vw,-8vh) scale(.85)}}
+  .hero h1{background:none!important;filter:none!important;animation:none!important}
+  .word{display:inline-block;white-space:nowrap}
+  .ch,section h2,.logo,.big,.reflex-time,.footer-glow,footer .glow{background:linear-gradient(100deg,#9d3560,#d65f8a,#c48a12,#f0a9c0,#9d3560)!important;background-size:300% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+  .ch{display:inline-block;animation:drop .9s cubic-bezier(.2,1.6,.4,1) both,shine 4s linear infinite;animation-delay:calc(var(--i)*.06s),calc(var(--i)*-.12s)}
+  @keyframes drop{from{opacity:0;transform:translateY(-90px) rotate(-25deg) scale(2)}}
+  @keyframes shine{to{background-position:-300% 0}}
+  .logo,.big,.reflex-time,footer .glow{animation:shine 4s linear infinite!important}
+  section.visible h2{animation:title 1s cubic-bezier(.2,1.5,.4,1) both,shine 4s linear infinite}
+  @keyframes title{from{opacity:0;transform:translateX(-60px) scale(.8);letter-spacing:8px}}
+  h3,#exName,#focusTitle{animation:glow 2.4s ease-in-out infinite}
+  @keyframes glow{50%{text-shadow:0 0 18px #ff9fbd,0 0 30px #ffd95a}}
+  section.visible{animation:halo 4s ease-in-out infinite}
+  @keyframes halo{50%{box-shadow:0 0 45px rgba(240,120,160,.4),0 0 80px rgba(255,210,70,.3)}}
+  .spark{position:fixed;width:10px;height:10px;border-radius:50%;pointer-events:none;z-index:200}
+  .pick{display:inline-block;margin:0 .6rem .8rem 0;font-weight:700}
+  #mainSelect{padding:.6rem 1rem;border-radius:10px;border:1px solid var(--glass-brd);background:#fff;color:var(--text);margin-left:.4rem}
+  .radar-svg{overflow:visible;filter:drop-shadow(0 0 18px rgba(214,95,138,.45))}
+  .radar-polygon{stroke-width:4;animation:grow 1s cubic-bezier(.2,1.6,.4,1),beat 2s ease-in-out 1s infinite}
+  @keyframes beat{50%{filter:drop-shadow(0 0 12px #f06292) brightness(1.15)}}
+  .dot{animation:dot 1.2s ease-in-out infinite alternate}
+  @keyframes dot{to{r:9px;opacity:.55}}
+  .sweep{transform-origin:200px 200px;animation:spin 4s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .score{margin-top:.6rem;font-size:.85rem;font-weight:700}
+  .score div{height:9px;border-radius:9px;margin-top:3px;background:linear-gradient(90deg,#b84c70,#f28cab);animation:fillbar 1.1s cubic-bezier(.2,.9,.3,1) both}
+  .score div+div{background:linear-gradient(90deg,#b57f22,#ffd451)}
+  @keyframes fillbar{from{width:0}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important}.sweep{display:none}}
+</style>
+</head>
+<body id="top">
+<div id="scrollBar"></div>
+
+<div class="bg-mesh"></div>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<canvas id="particleCanvas"></canvas>
+<div class="grid-overlay"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<div class="wrap">
+
+  <!-- NAV -->
+  <nav class="topbar">
+    <div class="logo">GERAKIN</div>
+    <div class="nav-links">
+      <a href="#arena">Latihan</a>
+      <a href="#tubuh">Tubuh</a>
+      <a href="#anatomi">Anatomi</a>
+      <a href="#radar">Radar</a>
+      <a href="#refleks">Refleks</a>
+      <a href="#mitos">Mitos</a>
+      <a href="#aman">Aman</a>
+      <a href="#routine">Routine</a>
+      <a href="#kuis">Kuis</a>
+    </div>
+    
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <span class="hero-badge">⚡ TECO MENDIDIH · Divisi Jasmani & Kreatif</span>
+    <h1>Anatomi 10 Detik<br/>Olahraga</h1>
+    <p>Pilih satu cabang di bawah ini — seluruh warna, jaringan partikel, simulasi fase, hingga grafik radar performa akan langsung menyesuaikan secara <b>real-time</b>.</p>
+    <div class="typing-line" id="typingLine"></div>
+    <p class="credit">Karya Hanifah &amp; Qonita Azzahra · 11C</p>
+    <a class="play-btn" href="#arena" style="text-decoration:none">Mulai latihan</a>
+  </header>
+
+  <section id="arena">
+    <span class="section-num">Arena latihan</span>
+    <h2>Ayo Bergerak Bareng</h2>
+    <p class="sub">Pilih olahraga, tentukan menitnya, lalu ikuti gerakan si teman latihan.</p>
+    <div class="chips" id="exList"></div>
+    <div class="arena">
+      <canvas id="man" width="400" height="400" role="img" aria-label="Animasi orang berolahraga"></canvas>
+      <div>
+        <h3 id="exName"></h3><p class="info" id="exTip"></p>
+        <label>Waktu (1–60 menit): <input type="number" id="mins" min="1" max="60" value="3"></label>
+        <div class="chips"><button class="dur-btn" data-m="1">1</button><button class="dur-btn" data-m="5">5</button><button class="dur-btn" data-m="10">10</button><button class="dur-btn" data-m="15">15</button></div>
+        <div class="big" id="clock" aria-live="off">03:00</div>
+        <div class="bar"><i id="fill"></i></div>
+        <p class="move" id="coach">Siap? Tekan Mulai.</p>
+        <div class="chips"><button class="tbtn start" id="go">▶ Mulai</button><button class="tbtn reset" id="stop">↺ Ulang</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tubuh">
+    <span class="section-num">Peta tubuh</span>
+    <h2>Ketuk Bagian Tubuhmu</h2>
+    <p class="sub">Cari tahu fungsi otot dan cara meregangkannya.</p>
+    <div class="chips" id="parts"></div>
+    <div class="phase-content" id="partInfo" aria-live="polite">Pilih salah satu bagian di atas.</div>
+  </section>
+
+  <!-- 01 ANATOMI -->
+  <section id="anatomi">
+    <span class="section-num">// 01 — ANATOMI 10 DETIK</span>
+    <h2>Empat Fase Satu Momen</h2>
+    <p class="sub">Klik tiap fase atau jalankan simulasi otomatis 10 detik untuk melihat kerja sama tubuh. Ini versi "gerak lambat": aksi aslinya jauh lebih singkat, dan angkanya hanya perkiraan ilustratif.</p>
+
+    <div class="focus-card">
+      <h3 id="focusTitle">🏀 Basket · Layup Cepat</h3>
+      <p id="focusDesc">Dorongan lompatan terbesar datang dari pegas lutut dan pinggul, bukan semata tenaga tangan.</p>
+      <p class="info">💪 <b>Otot utama:</b> <span id="muscle"></span></p>
+      <p class="info">⚠️ <b>Kesalahan umum:</b> <span id="mistake"></span></p>
+      <div class="stats-row">
+        <div class="stat-pill"><div class="num" id="statDur">2.1</div><div class="lbl">Durasi Aksi Kunci (dtk)</div></div>
+        <div class="stat-pill"><div class="num" id="statInt">88%</div><div class="lbl">Intensitas Ledakan</div></div>
+      </div>
+    </div>
+
+    <div class="phase-tabs" id="phaseTabs">
+      <div class="phase-tab active" data-phase="0"><span class="t">0–2s</span>Awalan</div>
+      <div class="phase-tab" data-phase="1"><span class="t">2–6s</span>Dorongan</div>
+      <div class="phase-tab" data-phase="2"><span class="t">6–8s</span>Eksekusi</div>
+      <div class="phase-tab" data-phase="3"><span class="t">8–10s</span>Pemulihan</div>
+    </div>
+    <div class="phase-content" id="phaseContent"></div>
+
+    <!-- PROGRESS BAR BARU -->
+    <div class="sim-progress-wrap">
+      <div class="sim-progress-head">
+        <span class="sim-progress-label">▶ SIMULASI BERJALAN</span>
+        <span class="sim-progress-time" id="simTimeLabel">0.0 / 10.0 dtk</span>
+      </div>
+      <div class="sim-progress" id="simProgress">
+        <div class="sim-progress-fill" id="simProgressFill"></div>
+        <div class="sim-progress-ticks">
+          <span style="left: 20%;"></span>
+          <span style="left: 60%;"></span>
+          <span style="left: 80%;"></span>
+        </div>
+      </div>
+    </div>
+
+    <button class="play-btn" id="playBtn">▶ Putar Simulasi 10 Detik</button>
+  </section>
+
+  <!-- 02 RADAR -->
+  <section id="radar">
+    <span class="section-num">// 02 — RADAR PERFORMA</span>
+    <h2>Peta Energi Cabang</h2>
+    <p class="sub">Skor radar adalah <b>ilustrasi perbandingan</b>, bukan hasil pengukuran ilmiah. Aktifkan pembanding untuk menumpuk dua cabang sekaligus.</p>
+
+    <div class="compare-toggle">
+      <div class="switch" id="compareSwitch"></div>
+      <span>Mode Bandingkan 2 Olahraga — <b id="compareLabel">Tidak dibandingkan</b></span>
+    </div>
+    <label class="pick">Olahraga utama <select id="mainSelect"></select></label>
+    <label class="pick">Pembanding</label>
+    <select id="compareSelect" style="padding:0.6rem 1rem;background:var(--glass);border:1px solid var(--glass-brd);border-radius:10px;color:var(--text);margin-bottom:1rem;">
+      <option value="">— Pilih pembanding —</option>
+    </select>
+
+    <div class="radar-wrap">
+      <svg class="radar-svg" viewBox="0 0 400 400" id="radarSvg">
+        <defs>
+          <linearGradient id="radarGrad1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#c2567a" stop-opacity="0.8"/>
+            <stop offset="100%" stop-color="#e0a63a" stop-opacity="0.8"/>
+          </linearGradient>
+          <linearGradient id="radarGrad2" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#d9829c" stop-opacity="0.7"/>
+            <stop offset="100%" stop-color="#a9628c" stop-opacity="0.7"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div>
+        <h3 style="color:var(--neon-yellow);margin-bottom:1rem;">Legenda</h3>
+        <div id="radarLegend"></div>
+        <div id="scores"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 REFLEX -->
+  <section id="refleks">
+    <span class="section-num">// 03 — LAB REFLEKS</span>
+    <h2>Uji Reaksi Secepat Kilat</h2>
+    <p class="sub">Klik area uji, tunggu hingga warnanya berubah, lalu klik secepat mungkin!</p>
+
+    <div class="reflex-box" id="reflexBox">
+      <div style="font-size:1.2rem;margin-bottom:0.5rem;">⚡ Mulai Uji Refleks</div>
+      <div style="color:var(--text-dim);">Klik di sini untuk memulai. Tunggu layar berubah warna, jangan klik terlalu cepat!</div>
+    </div>
+    <div class="stats-row" style="margin-top:1rem;">
+      <div class="stat-pill"><div class="num" id="reflexTime">--</div><div class="lbl">Waktu Respons (ms)</div></div>
+      <div class="stat-pill"><div class="num" id="reflexBest">--</div><div class="lbl">Rekor Terbaikmu</div></div>
+    </div>
+    <p style="color:var(--text-dim);font-size:0.85rem;margin-top:0.5rem;">💡 Rata-rata respons santai berkisar 240–290 ms</p>
+  </section>
+
+  <!-- 04 MYTH -->
+  <section id="mitos">
+    <span class="section-num">// 04 — MITOS VS FAKTA</span>
+    <h2>Cek Anggapan Sehari-Hari</h2>
+    <p class="sub">Ketuk kartu (atau tekan Enter) untuk membaliknya dalam tampilan 3D.</p>
+
+    <div class="myth-grid" id="mythGrid"></div>
+  </section>
+
+  <section id="aman">
+    <span class="section-num">// 05 — LATIHAN AMAN</span>
+    <h2>Seberapa Keras Harus Bergerak?</h2>
+    <p class="sub">Masukkan usia untuk melihat perkiraan zona detak jantung dan target gerak mingguan.</p>
+    <label for="age">Usia: <b id="ageOut">16</b> tahun</label>
+    <input type="range" id="age" min="10" max="64" value="16">
+    <div class="stats-row">
+      <div class="stat-pill"><div class="num" id="zMod"></div><div class="lbl">Sedang (denyut/menit): masih bisa mengobrol</div></div>
+      <div class="stat-pill"><div class="num" id="zVig"></div><div class="lbl">Berat (denyut/menit): hanya sanggup beberapa kata</div></div>
+    </div>
+    <p class="info" id="target"></p>
+    <p class="info">Perkiraan memakai rumus 220 − usia; tiap orang bisa berbeda. Sumber target: <a href="https://www.who.int/news-room/fact-sheets/detail/physical-activity" target="_blank" rel="noopener">WHO</a>.</p>
+    <div class="steps">
+      <details open><summary>1. Pemanasan (5–10 menit)</summary>Jalan cepat atau jogging ringan, lalu gerak dinamis: putar bahu, ayun kaki, lunge.</details>
+      <details><summary>2. Latihan inti</summary>Naikkan intensitas bertahap. Utamakan teknik sebelum kecepatan atau beban.</details>
+      <details><summary>3. Pendinginan (5 menit)</summary>Jalan pelan sampai napas tenang, lalu regangkan otot tanpa memantul.</details>
+      <details><summary>Kapan harus berhenti?</summary>Nyeri dada, pusing, mau pingsan, sesak yang tidak wajar, atau nyeri sendi tajam. Beri tahu orang di sekitarmu dan periksakan ke tenaga medis.</details>
+    </div>
+  </section>
+
+  <!-- 05 ROUTINE -->
+  <section id="routine">
+    <span class="section-num">// 06 — ROUTINE CEPAT</span>
+    <h2>Gerak Ringan Tanpa Alat</h2>
+    <p class="sub">Pilih durasi 3, 5, atau 7 menit, lalu jalankan timer lingkaran menyala di samping meja belajarmu.</p>
+
+    <div class="timer-wrap">
+      <div class="timer-dur">
+        <button class="dur-btn active" data-dur="3">3 Menit</button>
+        <button class="dur-btn" data-dur="5">5 Menit</button>
+        <button class="dur-btn" data-dur="7">7 Menit</button>
+      </div>
+      <div class="timer-circle">
+        <svg viewBox="0 0 240 240">
+          <defs>
+            <linearGradient id="timerGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#d9829c"/>
+              <stop offset="50%" stop-color="#a9628c"/>
+              <stop offset="100%" stop-color="#c2567a"/>
+            </linearGradient>
+          </defs>
+          <circle class="timer-bg" cx="120" cy="120" r="105" fill="none" stroke-width="10"/>
+          <circle class="timer-fg" id="timerFg" cx="120" cy="120" r="105" fill="none" stroke-width="10"
+                  stroke-dasharray="659.73" stroke-dashoffset="0"/>
+        </svg>
+        <div class="timer-display">
+          <div class="timer-time" id="timerTime">03:00</div>
+          <div class="timer-status" id="timerStatus">Siap dimulai</div>
+        </div>
+      </div>
+      <div class="move" id="move" aria-live="polite">Tekan Mulai, gerakan akan dipandu di sini.</div>
+      <div class="timer-btns">
+        <button class="tbtn start" id="timerStart">▶ Mulai</button>
+        <button class="tbtn reset" id="timerReset">↺ Reset</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 QUIZ -->
+  <section id="kuis">
+    <span class="section-num">// 07 — KUIS KILAT</span>
+    <h2>Tantangan Kuis</h2>
+    <p class="sub">Cek seberapa nyambung kamu dengan konsep gerak & ritme tubuh.</p>
+    <div id="quizWrap"></div>
+  </section>
+
+  <footer>
+    <div class="glow">GERAKIN.</div>
+    <div>TECO MENDIDIH — Divisi Jasmani dan Kreatif</div>
+    <div class="credit">Dibuat oleh Hanifah &amp; Qonita Azzahra · 11C</div>
+    <div style="margin-top:0.5rem;">© 2026 GERAKIN · Infografis Olahraga Interaktif</div>
+    <div style="font-size:0.75rem;opacity:0.7;margin-top:0.3rem;">HTML · CSS · SVG · Canvas · Web Audio · JS Murni</div>
+    <a href="#top" class="back-top">↑ Kembali ke Atas</a>
+  </footer>
+
+</div>
+
+<script>
+/* ================== DATA CABANG OLAHRAGA ================== */
+const SPORTS = {"padel": {"emoji": "", "name": "Padel", "focus": "Pantulan Dinding", "desc": "Sabar membaca pantulan dinding lalu menempatkan bola.", "dur": "1.5", "int": "80%", "radar": [65, 75, 75, 85, 70, 70], "phases": [{"t": "Posisi Siap", "a": "Seperti penjaga pintu", "s": "Raket di depan dada, lutut lentur"}, {"t": "Baca Pantulan", "a": "Seperti menunggu bola biliar", "s": "Beri jarak dari dinding"}, {"t": "Pukulan", "a": "Mendorong pintu dengan halus", "s": "Kenai bola di depan badan"}, {"t": "Maju ke Net", "a": "Melangkah bersama pasangan", "s": "Bergerak kompak dan komunikasi"}]}, "badminton": {"emoji": "", "name": "Badminton", "focus": "Smash", "desc": "Smash lahir dari rotasi badan dan lecutan pergelangan.", "dur": "0.8", "int": "92%", "radar": [75, 90, 75, 85, 80, 90], "phases": [{"t": "Persiapan", "a": "Pegas siap lepas", "s": "Miringkan badan, angkat kedua lengan"}, {"t": "Lompatan", "a": "Meraih rak tertinggi", "s": "Tolak dari kaki belakang"}, {"t": "Kontak", "a": "Melecutkan handuk", "s": "Pukul di titik tertinggi"}, {"t": "Kembali", "a": "Karet yang kembali", "s": "Segera ke tengah lapangan"}]}, "basket": {"emoji": "", "name": "Basket", "focus": "Layup Cepat", "desc": "Dorongan lompatan datang dari kaki dan pinggul.", "dur": "2.1", "int": "88%", "radar": [80, 80, 80, 75, 70, 85], "phases": [{"t": "Langkah Irama", "a": "Naik dua anak tangga", "s": "Langkah ritmis"}, {"t": "Tolakan", "a": "Pegas yang ditekan", "s": "Angkat lutut yang bebas"}, {"t": "Lepas Bola", "a": "Menaruh buku di rak tinggi", "s": "Lepas di titik tertinggi"}, {"t": "Mendarat", "a": "Kucing turun dari meja", "s": "Tekuk lutut saat mendarat"}]}, "sepakbola": {"emoji": "", "name": "Sepak Bola", "focus": "Tendangan", "desc": "Kaki tumpu dan ayunan pinggul menentukan arah.", "dur": "1.2", "int": "88%", "radar": [75, 85, 85, 80, 70, 75], "phases": [{"t": "Ancang-ancang", "a": "Membidik sebelum melempar", "s": "Lihat bola"}, {"t": "Kaki Tumpu", "a": "Tiang penyangga", "s": "Letakkan di samping bola"}, {"t": "Perkenaan", "a": "Ketukan palu yang pas", "s": "Kunci pergelangan kaki"}, {"t": "Ayunan Lanjut", "a": "Pintu terus mengayun", "s": "Ikuti arah target"}]}, "renang": {"emoji": "", "name": "Renang", "focus": "Start", "desc": "Tubuh selurus mungkin agar hambatan air kecil.", "dur": "1.8", "int": "90%", "radar": [70, 80, 85, 90, 85, 70], "phases": [{"t": "Posisi Start", "a": "Busur siap dilepas", "s": "Cengkeram tepi blok"}, {"t": "Tolakan", "a": "Pegas terlepas", "s": "Dorong dengan kedua kaki"}, {"t": "Masuk Air", "a": "Jarum menembus kain", "s": "Tangan masuk lebih dulu"}, {"t": "Meluncur", "a": "Anak panah", "s": "Luruskan badan sebelum mengayuh"}]}, "voli": {"emoji": "", "name": "Voli", "focus": "Spike", "desc": "Langkah awalan diubah menjadi lompatan tinggi.", "dur": "1.3", "int": "90%", "radar": [80, 75, 70, 80, 70, 90], "phases": [{"t": "Awalan", "a": "Pesawat di landasan", "s": "Langkah makin cepat"}, {"t": "Tolakan", "a": "Trampolin", "s": "Ayun kedua lengan ke atas"}, {"t": "Pukulan", "a": "Cambuk dilecutkan", "s": "Pukul bola di depan atas kepala"}, {"t": "Mendarat", "a": "Turun seperti bulu", "s": "Mendarat dengan dua kaki"}]}, "yoga": {"emoji": "", "name": "Yoga", "focus": "Warrior II", "desc": "Stabil, lentur, dan napas yang tenang.", "dur": "5.0", "int": "40%", "radar": [60, 20, 65, 80, 95, 20], "phases": [{"t": "Pijakan", "a": "Akar pohon", "s": "Buka kaki lebar"}, {"t": "Tekuk Lutut", "a": "Duduk di kursi tak terlihat", "s": "Lutut searah jari kaki"}, {"t": "Rentang Lengan", "a": "Garis cakrawala", "s": "Bahu rileks"}, {"t": "Napas", "a": "Ombak tenang", "s": "Napas pelan, jangan ditahan"}]}, "pilates": {"emoji": "", "name": "Pilates", "focus": "The Hundred", "desc": "Kendali otot inti dengan gerak kecil yang presisi.", "dur": "4.0", "int": "55%", "radar": [75, 25, 65, 85, 80, 20], "phases": [{"t": "Berbaring", "a": "Menata fondasi", "s": "Punggung menempel nyaman"}, {"t": "Angkat Kaki", "a": "Posisi meja terbalik", "s": "Kencangkan perut"}, {"t": "Pompa Lengan", "a": "Menepuk air", "s": "Gerak kecil dan teratur"}, {"t": "Selesai", "a": "Meletakkan beban perlahan", "s": "Turunkan kaki dengan kendali"}]}, "tenis": {"emoji": "", "name": "Tenis", "focus": "Forehand", "desc": "Rotasi pinggul memberi tenaga pada ayunan.", "dur": "1.0", "int": "85%", "radar": [80, 75, 80, 85, 75, 80], "phases": [{"t": "Putar Badan", "a": "Membuka pintu", "s": "Bahu dan pinggul bersama"}, {"t": "Ayun Mundur", "a": "Menggambar huruf C", "s": "Raket turun di bawah bola"}, {"t": "Kontak", "a": "Jabat tangan di depan", "s": "Pukul di depan badan"}, {"t": "Lanjutan", "a": "Menyampirkan handuk", "s": "Akhiri di atas bahu seberang"}]}, "panahan": {"emoji": "", "name": "Panahan", "focus": "Bidikan", "desc": "Tenang, konsisten, dan tarikan dari otot punggung.", "dur": "6.0", "int": "35%", "radar": [65, 15, 55, 95, 45, 15], "phases": [{"t": "Kuda-kuda", "a": "Berdiri sekokoh tiang", "s": "Kaki selebar bahu"}, {"t": "Tarik Busur", "a": "Membuka laci lebar", "s": "Tarik dengan punggung"}, {"t": "Bidik", "a": "Memasukkan benang ke jarum", "s": "Titik tambat yang sama"}, {"t": "Lepas", "a": "Daun gugur", "s": "Jari rileks, berlatih dengan pengawas"}]}, "lari": {"emoji": "", "name": "Lari", "focus": "Sprint", "desc": "Dorongan ke belakang menjadi laju ke depan.", "dur": "1.5", "int": "95%", "radar": [65, 95, 70, 55, 65, 95], "phases": [{"t": "Siap", "a": "Pegas tertekan", "s": "Pinggul sedikit tinggi"}, {"t": "Tolakan", "a": "Mendorong mobil", "s": "Badan condong"}, {"t": "Akselerasi", "a": "Menaikkan gigi", "s": "Tegak perlahan"}, {"t": "Laju Puncak", "a": "Melayang ringan", "s": "Lengan rileks"}]}, "sepeda": {"emoji": "", "name": "Sepeda", "focus": "Sprint Akhir", "desc": "Putaran pedal yang halus dengan pinggul stabil.", "dur": "3.0", "int": "90%", "radar": [75, 90, 90, 65, 45, 75], "phases": [{"t": "Posisi Aero", "a": "Peluru ramping", "s": "Siku lentur"}, {"t": "Tekan Pedal", "a": "Menginjak anak tangga", "s": "Tekan dengan bola kaki"}, {"t": "Putaran Balik", "a": "Mengikis sol sepatu", "s": "Ringankan kaki naik"}, {"t": "Irama Tinggi", "a": "Metronom", "s": "Napas teratur, pakai helm"}]}};
+const SPORT_KEYS = Object.keys(SPORTS);
+let currentSport = 'padel';
+let compareSport = '';
+
+/* ================== PARTICLE CANVAS ================== */
+const canvas = document.getElementById('particleCanvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+function resizeCanvas(){ canvas.width = innerWidth; canvas.height = innerHeight; }
+resizeCanvas(); addEventListener('resize', resizeCanvas);
+
+class Particle {
+  constructor(){
+    this.x = Math.random()*canvas.width;
+    this.y = Math.random()*canvas.height;
+    this.vx = (Math.random()-0.5)*0.3;
+    this.vy = (Math.random()-0.5)*0.3;
+    this.r = Math.random()*3.5 + 1.5;
+    const colors = ['#c2567a','#e0a63a','#d9829c','#a9628c','#c9942c'];
+    this.color = colors[Math.floor(Math.random()*colors.length)];
+    this.alpha = Math.random()*0.4 + 0.5;
+  }
+  update(){
+    this.x += this.vx; this.y += this.vy;
+    if(this.x<0||this.x>canvas.width) this.vx*=-1;
+    if(this.y<0||this.y>canvas.height) this.vy*=-1;
+  }
+  draw(){
+    ctx.beginPath();
+    ctx.arc(this.x,this.y,this.r,0,Math.PI*2);
+    ctx.fillStyle = this.color;
+    ctx.globalAlpha = this.alpha;
+    ctx.shadowBlur = 10; ctx.shadowColor = this.color;
+    ctx.fill();
+  }
+}
+for(let i=0;i<80;i++) particles.push(new Particle());
+
+function animateParticles(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach(p=>{ p.update(); p.draw(); });
+  ctx.globalAlpha = 0.35;
+  ctx.lineWidth = 0.5;
+  for(let i=0;i<particles.length;i++){
+    for(let j=i+1;j<particles.length;j++){
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const d = Math.sqrt(dx*dx+dy*dy);
+      if(d<120){
+        ctx.strokeStyle = particles[i].color;
+        ctx.beginPath();
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.stroke();
+      }
+    }
+  }
+  ctx.globalAlpha = 1; ctx.shadowBlur = 0;
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+/* ================== CURSOR GLOW ================== */
+const cursorGlow = document.getElementById('cursorGlow');
+addEventListener('mousemove', e => {
+  cursorGlow.style.left = e.clientX + 'px';
+  cursorGlow.style.top = e.clientY + 'px';
+});
+
+/* ================== TYPING EFFECT ================== */
+const typingLines = [
+  '> loading biomechanics.js...',
+  '> rendering particle network...',
+  '> sync radar data: 12 sports loaded',
+  '> ready to move. pick your sport!'
+];
+let lineIdx = 0, charIdx = 0;
+const typingEl = document.getElementById('typingLine');
+function typeNext(){
+  if(lineIdx >= typingLines.length){ lineIdx = 0; typingEl.textContent = ''; }
+  const line = typingLines[lineIdx];
+  if(charIdx < line.length){
+    typingEl.textContent = line.substring(0, charIdx+1);
+    charIdx++;
+    setTimeout(typeNext, 40);
+  } else {
+    setTimeout(()=>{ charIdx = 0; lineIdx++; typeNext(); }, 1800);
+  }
+}
+typeNext();
+
+/* ================== SCROLL REVEAL ================== */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.02 });
+document.querySelectorAll('section').forEach(s => io.observe(s));
+
+/* ================== SPORT PICKER ================== */
+function buildSportPicker(){
+  const container = document.createElement('div');
+  container.className = 'sport-grid';
+  container.innerHTML = '<p style="grid-column:1/-1;color:var(--neon-cyan);font-size:0.9rem;">Pilih Cabang Olahraga</p>';
+  SPORT_KEYS.forEach(k => {
+    const s = SPORTS[k];
+    const btn = document.createElement('button');
+    btn.className = 'sport-btn' + (k===currentSport?' active':'');
+    btn.dataset.sport = k;
+    btn.innerHTML = `<span class="emoji">${s.emoji}</span>${s.name}`;
+    btn.onclick = () => selectSport(k);
+    container.appendChild(btn);
+  });
+  document.getElementById('anatomi').insertBefore(container, document.getElementById('anatomi').querySelector('.focus-card'));
+}
+function selectSport(k){
+  currentSport = k;
+  document.querySelectorAll('.sport-btn').forEach(b => b.classList.toggle('active', b.dataset.sport===k));
+  const s = SPORTS[k];
+  document.getElementById('focusTitle').textContent = `${s.emoji} ${s.name} · ${s.focus}`;
+  document.getElementById('focusDesc').textContent = s.desc;
+  animateNumber('statDur', parseFloat(s.dur), 1);
+  document.getElementById('statInt').textContent = s.int;
+  renderPhases();
+  renderRadar();
+  playSound(600, 0.08);
+}
+function animateNumber(id, target, decimals=0){
+  const el = document.getElementById(id);
+  let cur = 0;
+  const step = target / 30;
+  const iv = setInterval(()=>{
+    cur += step;
+    if(cur >= target){ cur = target; clearInterval(iv); }
+    el.textContent = cur.toFixed(decimals);
+  }, 20);
+}
+
+/* ================== PHASES ================== */
+function renderPhases(){
+  const s = SPORTS[currentSport];
+  const content = document.getElementById('phaseContent');
+  const p = s.phases[currentPhase];
+  content.innerHTML = `
+    <h4>${p.t}</h4>
+    <p><b style="color:var(--neon-cyan);">Analogi:</b> ${p.a}</p>
+    <p style="margin-top:0.5rem;"><b style="color:var(--neon-lime);">Tips Aman:</b> ${p.s}</p>
+  `;
+}
+let currentPhase = 0;
+document.getElementById('phaseTabs').addEventListener('click', e => {
+  const tab = e.target.closest('.phase-tab');
+  if(!tab) return;
+  currentPhase = +tab.dataset.phase;
+  document.querySelectorAll('.phase-tab').forEach(t => t.classList.toggle('active', +t.dataset.phase===currentPhase));
+  renderPhases();
+  playSound(400 + currentPhase*100, 0.05);
+});
+
+/* ================== SIMULATION PROGRESS BAR ================== */
+const simProgress = document.getElementById('simProgress');
+const simProgressFill = document.getElementById('simProgressFill');
+const simTimeLabel = document.getElementById('simTimeLabel');
+
+function updateSimProgress(elapsed){
+  const pct = Math.min(100, (elapsed / 10) * 100);
+  simProgressFill.style.width = pct + '%';
+  simTimeLabel.textContent = `${elapsed.toFixed(1)} / 10.0 dtk`;
+  if(elapsed > 0){
+    simProgress.classList.add('running');
+  } else {
+    simProgress.classList.remove('running');
+  }
+}
+function resetSimProgress(){
+  simProgressFill.style.width = '0%';
+  simTimeLabel.textContent = '0.0 / 10.0 dtk';
+  simProgress.classList.remove('running');
+}
+
+/* auto play */
+let playInterval = null;
+let simStartTime = 0;
+let simRafId = null;
+
+function simTickLoop(){
+  const elapsed = (performance.now() - simStartTime) / 1000;
+  if(elapsed >= 10){
+    updateSimProgress(10);
+    cancelAnimationFrame(simRafId);
+    simRafId = null;
+    return;
+  }
+  updateSimProgress(elapsed);
+  simRafId = requestAnimationFrame(simTickLoop);
+}
+
+document.getElementById('playBtn').onclick = () => {
+  if(playInterval){
+    clearInterval(playInterval); playInterval = null;
+    if(simRafId){ cancelAnimationFrame(simRafId); simRafId = null; }
+    simProgress.classList.remove('running');
+    return;
+  }
+  currentPhase = 0;
+  let tick = 0;
+  const update = () => {
+    document.querySelectorAll('.phase-tab').forEach(t => t.classList.toggle('active', +t.dataset.phase===currentPhase));
+    renderPhases();
+  };
+  update();
+  resetSimProgress();
+  simStartTime = performance.now();
+  simTickLoop();
+
+  playInterval = setInterval(()=>{
+    tick++;
+    if(tick < 2) currentPhase = 0;
+    else if(tick < 6) currentPhase = 1;
+    else if(tick < 8) currentPhase = 2;
+    else if(tick < 10) currentPhase = 3;
+    else {
+      clearInterval(playInterval); playInterval = null;
+      updateSimProgress(10);
+      simProgress.classList.remove('running');
+      return;
+    }
+    update();
+    playSound(300 + tick*50, 0.03);
+  }, 1000);
+};
+
+/* ================== RADAR ================== */
+const RADAR_AXES = ['Kekuatan','Kecepatan','Ketahanan','Teknik','Fleksibilitas','Ledakan'];
+function renderRadar(){
+  const svg = document.getElementById('radarSvg');
+  svg.querySelectorAll('polygon, .axis-line, .axis-label, .grid-ring').forEach(n => n.remove());
+  const cx=200, cy=200, maxR=140;
+  const n = RADAR_AXES.length;
+  for(let r=1;r<=5;r++){
+    let pts = '';
+    for(let i=0;i<n;i++){
+      const ang = (Math.PI*2*i/n) - Math.PI/2;
+      const x = cx + Math.cos(ang)*(maxR*r/5);
+      const y = cy + Math.sin(ang)*(maxR*r/5);
+      pts += `${x},${y} `;
+    }
+    const poly = document.createElementNS('http://www.w3.org/2000/svg','polygon');
+    poly.setAttribute('points', pts.trim());
+    poly.setAttribute('fill','none');
+    poly.setAttribute('stroke','rgba(98,64,95,0.2)');
+    poly.setAttribute('class','grid-ring');
+    svg.appendChild(poly);
+  }
+  for(let i=0;i<n;i++){
+    const ang = (Math.PI*2*i/n) - Math.PI/2;
+    const x = cx + Math.cos(ang)*maxR;
+    const y = cy + Math.sin(ang)*maxR;
+    const line = document.createElementNS('http://www.w3.org/2000/svg','line');
+    line.setAttribute('x1',cx); line.setAttribute('y1',cy);
+    line.setAttribute('x2',x); line.setAttribute('y2',y);
+    line.setAttribute('stroke','rgba(98,64,95,0.25)');
+    line.setAttribute('class','axis-line');
+    svg.appendChild(line);
+    const lx = cx + Math.cos(ang)*(maxR+20);
+    const ly = cy + Math.sin(ang)*(maxR+20);
+    const txt = document.createElementNS('http://www.w3.org/2000/svg','text');
+    txt.setAttribute('x',lx); txt.setAttribute('y',ly);
+    txt.setAttribute('fill','#62405f');
+    txt.setAttribute('font-size','11');
+    txt.setAttribute('text-anchor','middle');
+    txt.setAttribute('dominant-baseline','middle');
+    txt.setAttribute('class','axis-label');
+    txt.textContent = RADAR_AXES[i];
+    svg.appendChild(txt);
+  }
+  const mainPoly = polygonFor(SPORTS[currentSport].radar, cx, cy, maxR);
+  mainPoly.setAttribute('fill','url(#radarGrad1)');
+  mainPoly.setAttribute('stroke','#c2567a');
+  mainPoly.setAttribute('stroke-width','2');
+  mainPoly.setAttribute('class','radar-polygon');
+  mainPoly.setAttribute('data-main','1');
+  svg.appendChild(mainPoly);
+  if(compareSport && compareSport !== currentSport){
+    const p2 = polygonFor(SPORTS[compareSport].radar, cx, cy, maxR);
+    p2.setAttribute('fill','url(#radarGrad2)');
+    p2.setAttribute('stroke','#d9829c');
+    p2.setAttribute('stroke-width','2');
+    p2.setAttribute('class','radar-polygon');
+    svg.appendChild(p2);
+  }
+  const leg = document.getElementById('radarLegend');
+  let html = `<div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.5rem;">
+    <span style="width:16px;height:16px;background:linear-gradient(135deg,#c2567a,#e0a63a);border-radius:4px;"></span>
+    <b>${SPORTS[currentSport].emoji} ${SPORTS[currentSport].name}</b></div>`;
+  if(compareSport && compareSport !== currentSport){
+    html += `<div style="display:flex;align-items:center;gap:0.5rem;">
+      <span style="width:16px;height:16px;background:linear-gradient(135deg,#d9829c,#a9628c);border-radius:4px;"></span>
+      <b>${SPORTS[compareSport].emoji} ${SPORTS[compareSport].name}</b></div>`;
+  }
+  leg.innerHTML = html;
+}
+function polygonFor(data, cx, cy, maxR){
+  const n = data.length;
+  let pts = '';
+  for(let i=0;i<n;i++){
+    const ang = (Math.PI*2*i/n) - Math.PI/2;
+    const r = maxR * (data[i]/100);
+    const x = cx + Math.cos(ang)*r;
+    const y = cy + Math.sin(ang)*r;
+    pts += `${x},${y} `;
+  }
+  const poly = document.createElementNS('http://www.w3.org/2000/svg','polygon');
+  poly.setAttribute('points', pts.trim());
+  return poly;
+}
+
+const compareSwitch = document.getElementById('compareSwitch');
+const compareSelect = document.getElementById('compareSelect');
+const compareLabel = document.getElementById('compareLabel');
+SPORT_KEYS.forEach(k => {
+  const opt = document.createElement('option');
+  opt.value = k; opt.textContent = `${SPORTS[k].emoji} ${SPORTS[k].name}`;
+  compareSelect.appendChild(opt);
+});
+compareSwitch.onclick = () => {
+  compareSwitch.classList.toggle('on');
+  if(compareSwitch.classList.contains('on') && compareSelect.value){
+    compareSport = compareSelect.value;
+    compareLabel.textContent = SPORTS[compareSport].name;
+  } else {
+    compareSport = '';
+    compareLabel.textContent = 'Tidak dibandingkan';
+  }
+  renderRadar();
+};
+compareSelect.onchange = () => {
+  if(compareSwitch.classList.contains('on')){
+    compareSport = compareSelect.value;
+    compareLabel.textContent = compareSport ? SPORTS[compareSport].name : 'Tidak dibandingkan';
+    renderRadar();
+  }
+};
+
+/* ================== REFLEX ================== */
+const reflexBox = document.getElementById('reflexBox');
+const reflexTime = document.getElementById('reflexTime');
+const reflexBest = document.getElementById('reflexBest');
+let reflexState = 'idle', reflexStart = 0, reflexTimeout = null, bestTime = Infinity;
+reflexBox.onclick = () => {
+  if(reflexState === 'idle'){
+    reflexState = 'waiting';
+    reflexBox.classList.add('waiting');
+    reflexBox.innerHTML = '<div style="font-size:1.5rem;">⏳ Tunggu...</div><div style="color:var(--text-dim);">Klik SECEPAT mungkin saat layar berubah hijau!</div>';
+    const delay = 1500 + Math.random()*2500;
+    reflexTimeout = setTimeout(()=>{
+      reflexState = 'go';
+      reflexBox.classList.remove('waiting');
+      reflexBox.classList.add('go');
+      reflexBox.innerHTML = '<div style="font-size:2rem;color:#07071a;font-weight:900;">🎯 KLIK SEKARANG!</div>';
+      reflexStart = performance.now();
+    }, delay);
+  } else if(reflexState === 'waiting'){
+    clearTimeout(reflexTimeout);
+    reflexState = 'idle';
+    reflexBox.classList.remove('waiting');
+    reflexBox.innerHTML = '<div style="font-size:1.2rem;color:var(--neon-pink);">❌ Terlalu cepat!</div><div style="color:var(--text-dim);">Klik lagi untuk mencoba.</div>';
+  } else if(reflexState === 'go'){
+    const t = Math.round(performance.now() - reflexStart);
+    reflexState = 'idle';
+    reflexBox.classList.remove('go');
+    reflexTime.textContent = t;
+    if(t < bestTime){ bestTime = t; reflexBest.textContent = t; }
+    reflexBox.innerHTML = `<div class="reflex-time">${t} ms</div><div style="color:var(--text-dim);margin-top:0.5rem;">Klik lagi untuk mengulang</div>`;
+    playSound(800, 0.1);
+  }
+};
+
+/* ================== MYTHS ================== */
+const MYTHS = [
+  {m:'“Banyak keringat artinya pasti olahraga sudah maksimal.”', f:'Keringat itu seperti kipas pendingin tubuh. Cuaca panas bisa bikin banjir keringat walau gerakannya sangat ringan.', s:['Halodoc','https://www.halodoc.com/artikel/6-mitos-olahraga-yang-masih-sering-dipercaya']},
+  {m:'“Kalau cuma 5 menit, mending nggak usah olahraga sekalian.”', f:'Gerak singkat 5 menit tetap menyalakan aliran darah dan membantu pikiran terasa lebih segar di sela belajar.', s:['WHO','https://www.who.int/news-room/fact-sheets/detail/physical-activity']},
+  {m:'“Pemanasan cuma bikin capek duluan.”', f:'Pemanasan ringan seperti memanaskan motor sebelum berangkat: bikin sendi lebih siap dan gerakan lebih luwes.'},
+  {m:'“Minum air saat olahraga selalu bikin kram.”', f:'Yang bikin nyaman itu caranya: minum seteguk demi seteguk secara berkala, bukan langsung meneguk satu botol penuh.'},
+  {m:'“Waktu olahraga terbaik hanya pagi hari.”', f:'Kapan saja boleh, sesuai waktu luang dan kesiapan tubuh. Yang penting dilakukan rutin.', s:['Halodoc','https://www.halodoc.com/artikel/6-mitos-olahraga-yang-masih-sering-dipercaya']},
+  {m:'“Setelah olahraga wajib minum minuman isotonik.”', f:'Tidak wajib. Air putih juga baik untuk mengganti cairan yang hilang.', s:['Halodoc','https://www.halodoc.com/artikel/6-mitos-olahraga-yang-masih-sering-dipercaya']},
+  {m:'“Jalan kaki dan lari membakar kalori yang sama.”', f:'Lari cenderung membakar lebih banyak. Jalan kaki tetap bermanfaat sebagai aktivitas fisik.', s:['Halodoc','https://www.halodoc.com/artikel/6-mitos-olahraga-yang-masih-sering-dipercaya']},
+  {m:'“Jalan ke sekolah dan beres-beres rumah tidak dihitung bergerak.”', f:'Keduanya termasuk aktivitas fisik, sama seperti olahraga dan bermain.', s:['WHO','https://www.who.int/news-room/fact-sheets/detail/physical-activity']}
+];
+function renderMyths(){
+  const grid = document.getElementById('mythGrid');
+  grid.innerHTML = MYTHS.map((x,i)=>`
+    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+      <div class="flip-inner">
+        <div class="flip-face flip-front">
+          <div class="flip-label">MITOS · 0${i+1}</div>
+          <div class="flip-text">${x.m}</div>
+          <div class="flip-hint">Balik kartu ↻</div>
+        </div>
+        <div class="flip-face flip-back">
+          <div class="flip-label">FAKTA ✓</div>
+          <div class="flip-text">${x.f}</div>
+          <div class="flip-hint">${x.s?`<a href="${x.s[1]}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Sumber: ${x.s[0]}</a> · `:''}Kembali ↺</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ================== TIMER ================== */
+let timerDur = 3*60, timerLeft = 3*60, timerIv = null;
+const timerTime = document.getElementById('timerTime');
+const timerStatus = document.getElementById('timerStatus');
+const timerFg = document.getElementById('timerFg');
+const CIRC = 2*Math.PI*105;
+function updateTimerUI(){
+  const m = Math.floor(timerLeft/60);
+  const s = timerLeft%60;
+  timerTime.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  const off = CIRC * (1 - timerLeft/timerDur);
+  timerFg.style.strokeDashoffset = off;
+}
+document.querySelectorAll('.timer-dur .dur-btn').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('.timer-dur .dur-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    timerDur = (+b.dataset.dur)*60;
+    timerLeft = timerDur;
+    clearInterval(timerIv); timerIv = null;
+    timerStatus.textContent = 'Siap dimulai';
+    updateTimerUI();
+  };
+});
+document.getElementById('timerStart').onclick = () => {
+  if(timerIv){ clearInterval(timerIv); timerIv = null; timerStatus.textContent = 'Dijeda'; return; }
+  if(timerLeft <= 0){ timerLeft = timerDur; }
+  timerStatus.textContent = 'Berjalan...';
+  timerIv = setInterval(()=>{
+    timerLeft--;
+    [0,1,2,3].forEach(i=>setTimeout(()=>beat((timerDur-timerLeft)*4+i),i*240));
+    updateTimerUI();
+    if(timerLeft <= 0){
+      clearInterval(timerIv); timerIv = null;
+      timerStatus.textContent = '✓ Selesai!';
+      fanfare();
+    }
+  }, 1000);
+};
+document.getElementById('timerReset').onclick = () => {
+  clearInterval(timerIv); timerIv = null;
+  timerLeft = timerDur;
+  timerStatus.textContent = 'Siap dimulai';
+  updateTimerUI();
+};
+
+/* ================== QUIZ ================== */
+const QUIZ = [ // jawaban benar ditulis pertama, lalu diacak
+ ['Dorongan lompatan terbesar saat layup datang dari…',['Pinggul dan kaki','Pergelangan tangan','Otot leher'],'Otot kaki dan pinggul paling besar untuk menolak tubuh.'],
+ ['Fungsi utama pemanasan adalah…',['Menyiapkan otot dan sendi','Menghabiskan tenaga','Mengganti latihan inti'],'Suhu otot dan aliran darah naik bertahap.'],
+ ['Cara minum yang nyaman saat olahraga?',['Sedikit-sedikit secara berkala','Satu botol sekaligus','Menahan haus'],'Cairan diganti bertahap.'],
+ ['Tanda intensitas sedang adalah…',['Bisa bicara, sulit bernyanyi','Tidak bisa bicara','Napas seperti saat duduk'],'Ini disebut tes bicara.'],
+ ['Target WHO untuk usia 5–17 tahun?',['Rata-rata 60 menit per hari','10 menit per minggu','Hanya saat pelajaran olahraga'],'Intensitasnya sedang sampai berat.'],
+ ['Saat mendarat dari lompatan, lutut sebaiknya…',['Menekuk untuk meredam','Lurus dan terkunci','Saling menempel'],'Tekukan lutut menyerap benturan.'],
+ ['Setelah latihan sebaiknya…',['Pendinginan perlahan','Langsung berbaring diam','Lari sekencangnya'],'Napas dan detak jantung turun bertahap.'],
+ ['Dada terasa nyeri saat latihan. Apa yang dilakukan?',['Berhenti dan cari bantuan','Tambah kecepatan','Diamkan sambil lanjut'],'Nyeri dada adalah tanda untuk berhenti.']
+];
+let qTimer=null;
+function renderQuiz(){
+  const wrap=document.getElementById('quizWrap'); clearInterval(qTimer);
+  wrap.innerHTML='<div class="quiz-q"><p>5 soal acak, 20 detik per soal. Jawab beruntun untuk bonus poin.</p><button class="play-btn">▶ Mulai kuis</button></div>';
+  wrap.querySelector('button').onclick=()=>{
+    const set=[...QUIZ].sort(()=>Math.random()-.5).slice(0,5);
+    let i=0,score=0,streak=0,right=0; const wrong=[];
+    const ask=()=>{
+      const [q,opts,why]=set[i]; let left=20, over=false;
+      wrap.innerHTML=`<div class="quiz-q"><div class="bar"><i style="width:${i*20}%"></i></div><p class="info">Soal ${i+1}/5 · ⭐ ${score} · 🔥 ${streak} · ⏱ <b id="qLeft">20</b> dtk</p><p>${q}</p><div class="quiz-opts"></div><p class="why" aria-live="polite"></p></div>`;
+      const box=wrap.firstChild;
+      const answer=btn=>{
+        if(over) return; over=true; clearInterval(qTimer);
+        const ok=!!(btn&&btn.dataset.ok);
+        box.querySelectorAll('.quiz-opt').forEach(x=>{x.disabled=true; if(x.dataset.ok) x.classList.add('correct');});
+        if(ok){right++; streak++; score+=10+left+(streak>1?5:0);} else {streak=0; btn&&btn.classList.add('wrong'); wrong.push([q,opts[0],why]);}
+        box.querySelector('.why').textContent=(ok?'Benar! ':btn?'Belum tepat. ':'Waktu habis. ')+why;
+        playSound(ok?700:200,.1);
+        const n=document.createElement('button'); n.className='play-btn'; n.textContent=i<4?'Soal berikutnya':'Lihat hasil';
+        n.onclick=()=>{ if(++i<5) ask(); else finish(); }; box.appendChild(n);
+      };
+      opts.map((t,j)=>({t,ok:j===0})).sort(()=>Math.random()-.5).forEach(o=>{
+        const x=document.createElement('button'); x.className='quiz-opt'; x.textContent=o.t; x.dataset.ok=o.ok?1:''; x.onclick=()=>answer(x);
+        box.querySelector('.quiz-opts').appendChild(x);
+      });
+      qTimer=setInterval(()=>{ left--; document.getElementById('qLeft').textContent=left; if(left<=0) answer(null); },1000);
+    };
+    const finish=()=>{
+      const title=right===5?'🏆 Juara Gerak':right>=3?'🥈 Atlet Muda':'🌱 Pemula Semangat';
+      wrap.innerHTML=`<div class="quiz-q"><h3>${title}</h3><p>Benar ${right}/5 · ${score} poin</p>${wrong.map(w=>`<p class="why">❓ ${w[0]}<br>✅ ${w[1]}. ${w[2]}</p>`).join('')}<button class="play-btn">Main lagi</button></div>`;
+      wrap.querySelector('button').onclick=renderQuiz;
+    };
+    ask();
+  };
+}
+
+/* ================== SOUND ================== */
+let audioCtx = null, soundOn = true;
+function playSound(freq, dur){
+  if(!soundOn) return;
+  try {
+    if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.frequency.value = freq;
+    o.type = 'sine';
+    g.gain.setValueAtTime(0.1, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + dur);
+  } catch(e){}
+}
+
+
+/* ================== INIT ================== */
+buildSportPicker();
+renderPhases();
+renderRadar();
+renderMyths();
+renderQuiz();
+updateTimerUI();
+resetSimProgress();
+
+/* ===== TAMBAHAN ===== */
+const EXTRA={"padel": ["paha, inti perut, lengan bawah", "terlalu dekat ke dinding"], "badminton": ["bahu, inti perut, betis", "memukul di belakang kepala"], "basket": ["paha depan, bokong, betis", "mendarat dengan lutut kaku"], "sepakbola": ["paha, pinggul, inti perut", "kaki tumpu terlalu jauh"], "renang": ["punggung, bahu, bokong", "dive di kolam dangkal"], "voli": ["paha, bahu, inti perut", "mendarat dengan satu kaki"], "yoga": ["paha, pinggul, punggung", "memaksa peregangan sampai nyeri"], "pilates": ["perut dalam, pinggul, punggung", "leher tegang dan napas ditahan"], "tenis": ["inti perut, bahu, lengan bawah", "hanya mengayun lengan"], "panahan": ["punggung atas, bahu, inti perut", "melepas tali tanpa anak panah"], "lari": ["bokong, hamstring, betis", "langsung tegak setelah start"], "sepeda": ["paha depan, bokong, betis", "sadel terlalu tinggi"]};
+function showExtra(){ const [m,k]=EXTRA[currentSport]; muscle.textContent=m; mistake.textContent=k; }
+const baseSelect=selectSport;
+selectSport=k=>{ baseSelect(k); showExtra(); };
+showExtra();
+
+const ageEl=document.getElementById('age');
+function zones(){
+  const a=+ageEl.value, max=220-a, f=p=>Math.round(max*p);
+  ageOut.textContent=a;
+  zMod.textContent=`${f(.64)}–${f(.76)}`;
+  zVig.textContent=`${f(.77)}–${f(.93)}`;
+  target.textContent=a<18
+    ?'🎯 Target: rata-rata 60 menit per hari, termasuk penguatan otot dan tulang minimal 3 hari per minggu.'
+    :'🎯 Target: 150–300 menit sedang (atau 75–150 menit berat) per minggu, plus latihan otot minimal 2 hari.';
+}
+ageEl.oninput=zones; zones();
+
+const MOVES=['🚶 Jalan di tempat','🙆 Putar bahu','🪑 Squat ke kursi','🧱 Push-up di dinding','🦵 Lunge bergantian','🧘 Tarik napas & regangkan'];
+setInterval(()=>{
+  if(timerIv) move.textContent=MOVES[Math.floor((timerDur-timerLeft)/30)%MOVES.length]+' (30 detik)';
+},250);
+
+document.querySelectorAll('.flip-card').forEach(c=>{
+  c.tabIndex=0; c.setAttribute('role','button');
+  c.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault(); c.click();} };
+});
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  scrollBar.style.transform=`scaleX(${h.scrollTop/(h.scrollHeight-h.clientHeight)})`;
+  let id=''; document.querySelectorAll('section').forEach(x=>{ if(x.getBoundingClientRect().top<innerHeight/3) id=x.id; });
+  document.querySelectorAll('.nav-links a').forEach(x=>x.classList.toggle('on',x.hash==='#'+id));
+},{passive:true});
+
+/* ===== ARENA LATIHAN ===== */
+// pose: kepala, leher, pinggul, sikuKi, tanganKi, sikuKa, tanganKa, lututKi, kakiKi, lututKa, kakiKa
+const stand=[100,40,100,62,100,110,82,85,76,108,118,85,124,108,90,142,85,175,110,142,115,175];
+const runA=[108,42,104,63,95,108,80,84,94,70,116,88,132,76,124,128,118,160,78,140,52,155];
+const runB=[108,42,104,63,95,108,116,88,132,76,80,84,94,70,78,140,52,155,124,128,118,160];
+const jack=[100,36,100,58,100,106,72,50,82,22,128,50,118,22,76,138,58,172,124,138,142,172];
+const squat=[100,72,100,94,100,138,75,105,110,100,125,105,90,100,62,142,70,175,138,142,130,175];
+const pushA=[45,100,62,108,122,132,58,140,58,172,70,140,70,172,148,148,172,170,144,152,166,174];
+const pushB=[45,135,62,142,122,155,42,148,58,172,54,148,70,172,148,162,172,172,144,164,166,174];
+const tree=[100,36,100,58,100,106,82,35,97,12,118,35,103,12,64,128,96,142,102,142,104,175];
+const bikeA=[132,52,122,70,85,108,135,92,155,98,135,92,155,98,122,110,108,148,100,135,92,172];
+const bikeB=[132,52,122,70,85,108,135,92,155,98,135,92,155,98,100,135,92,172,122,110,108,148];
+const swimA=[150,92,132,100,80,108,160,75,188,100,115,128,90,140,55,100,25,95,55,118,25,128];
+const swimB=[150,92,132,100,80,108,115,128,90,140,160,75,188,100,55,118,25,128,55,100,25,95];
+const hit=[100,40,100,62,100,110,78,88,65,100,135,45,155,25,82,142,70,175,118,142,130,175];
+const swingA=[100,40,100,62,100,110,80,75,62,82,125,70,150,55,80,142,65,175,122,140,135,175];
+const swingB=[108,42,104,64,101,110,85,88,75,105,100,75,68,58,80,142,65,175,122,140,135,175];
+const jump=[100,25,100,47,100,95,85,28,90,5,122,30,135,8,90,122,85,150,112,122,118,150];
+const kick=[96,40,98,62,102,110,75,78,60,90,125,80,140,70,95,142,90,175,135,128,162,148];
+const lieA=[40,158,58,164,118,166,80,172,102,172,80,172,102,172,145,135,172,150,145,135,172,150];
+const lieB=[42,150,58,162,118,166,80,150,108,145,80,150,108,145,142,135,168,112,146,138,174,118];
+const warA=[100,48,100,70,100,120,74,72,48,72,126,72,152,72,70,145,48,175,132,142,155,175];
+const warB=[100,56,100,78,100,128,74,78,48,76,126,78,152,76,60,142,48,175,136,150,155,175];
+const bowA=[105,40,100,62,100,110,75,66,48,66,108,80,80,68,85,142,72,175,118,142,130,175];
+const bowB=[105,40,100,62,100,110,73,64,46,62,136,60,108,56,85,142,72,175,118,142,130,175];
+const EX=[ // nama, pose A, pose B, detik per gerakan, alat, tips
+ ['Padel',swingA,swingB,.9,'padel','Latih ayunan pendek dan terkendali.'],
+ ['Badminton',hit,stand,.9,'racket','Pukul di titik tertinggi, lalu kembali ke tengah.'],
+ ['Basket',squat,jump,.8,'ball','Mendarat dengan lutut menekuk.'],
+ ['Sepak Bola',stand,kick,.8,'foot','Ayunkan kaki dari pinggul.'],
+ ['Renang',swimA,swimB,.9,'water','Simulasi gerak. Berenang hanya di kolam dengan pengawas.'],
+ ['Voli',squat,jump,1,'volley','Ayun lengan untuk membantu lompatan.'],
+ ['Yoga',warA,warB,3,'','Warrior II: napas pelan, ganti sisi di tengah waktu.'],
+ ['Pilates',lieA,lieB,2,'mat','Kencangkan perut, gerakkan kaki perlahan.'],
+ ['Tenis',swingA,swingB,1.1,'racket','Putar pinggul, akhiri di atas bahu seberang.'],
+ ['Panahan',bowA,bowB,3,'bow','Simulasi teknik. Berlatih panah hanya di arena resmi.'],
+ ['Lari',runA,runB,.4,'','Mendarat ringan, bahu rileks.'],
+ ['Sepeda',bikeA,bikeB,.6,'bike','Pinggul stabil, pakai helm.']
+];
+const cv=document.getElementById('man'), c=cv.getContext('2d'); c.scale(2,2);
+let ex=0, total=180, used=0, t0=0, running=false, muted=false, beatNo=-1, ac=null;
+const $=id=>document.getElementById(id);
+function line(pts,col,w=8){ c.strokeStyle=col; c.lineWidth=w; c.lineCap=c.lineJoin='round'; c.beginPath(); pts.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p)); c.stroke(); }
+function circle(x,y,r,col,fill){ c.beginPath(); c.arc(x,y,r,0,7); if(fill){c.fillStyle=col;c.fill();} else {c.strokeStyle=col;c.lineWidth=3;c.stroke();} }
+function pose(time){ const [,A,B,sp]=EX[ex]; let k=(1-Math.cos(time/sp*Math.PI))/2; k=k*k*(3-2*k); const q=A.map((v,i)=>v+(B[i]-v)*k); return {k,P:i=>[q[i*2],q[i*2+1]]}; }
+function body(P,far){
+  const skin=far?'#b98266':'#dfa582', shirt=far?'#8f3b59':'#c2567a', pant=far?'#3f2a40':'#62405f';
+  const leg=(a,b)=>{ line([P(2),P(a)],pant,14); line([P(a),P(b)],pant,10); circle(...P(b),6,'#c9942c',true); };
+  const arm=(a,b)=>{ line([P(1),P(a)],shirt,10); line([P(a),P(b)],skin,7); circle(...P(b),4,skin,true); };
+  if(far){ leg(7,8); arm(3,4); return; }
+  line([P(1),P(2)],shirt,22); leg(9,10); line([P(1),P(0)],skin,8);
+  const [x,y]=P(0); circle(x-8,y-9,8,'#3b2430',true); circle(x,y,13,skin,true);
+  c.fillStyle='#3b2430'; c.beginPath(); c.arc(x,y-1,14,Math.PI*.95,Math.PI*1.95); c.fill(); arm(5,6);
+}
+function draw(time){
+  const prop=EX[ex][4], sp=EX[ex][3], {k,P}=pose(time);
+  const g=c.createLinearGradient(0,0,0,200); g.addColorStop(0,'#fff8df'); g.addColorStop(1,'#fbdde7'); c.fillStyle=g; c.fillRect(0,0,200,200);
+  for(let i=0;i<3;i++){ c.globalAlpha=.25; circle(100,95,35+((time*14+i*28)%84),'#e7a9bd'); } c.globalAlpha=1;
+  const low=Math.max(P(8)[1],P(10)[1]); c.fillStyle='rgba(98,64,95,.18)'; c.beginPath(); c.ellipse(100,184,Math.max(20,55-(175-low)),6,0,0,7); c.fill();
+  if(prop==='mat') line([[25,178],[180,178]],'#d98aa4',7);
+  if(prop==='bike'){ for(const x of [55,160]){ circle(x,155,26,'#62405f'); for(let i=0;i<3;i++){ const a=time*7+i*2.09; line([[x-Math.cos(a)*24,155-Math.sin(a)*24],[x+Math.cos(a)*24,155+Math.sin(a)*24]],'#c7a5b3',1); } } line([[55,155],[85,112],[100,153],[55,155]],'#c9942c',4); line([[100,153],[155,98],[160,155]],'#c9942c',4); }
+  if(sp<2){ c.globalAlpha=.12; const o=pose(time-.12).P; body(o,true); body(o,false); c.globalAlpha=1; }
+  body(P,true); body(P,false);
+  const h=P(6);
+  if(prop==='racket'||prop==='padel'){ const tip=[h[0]+18,h[1]-18]; line([h,tip],'#62405f',3); circle(tip[0]+6,tip[1]-6,11,'#c9942c',prop==='padel'); }
+  if(prop==='ball') circle(146,60+k*80,11,'#d9822b',true);
+  if(prop==='volley') circle(150-k*5,10+(1-k)*65,11,'#c9942c',true);
+  if(prop==='foot') circle(170+Math.max(0,k-.8)*120,172,9,'#62405f',true);
+  if(prop==='bow'){ const [x,y]=P(4); c.strokeStyle='#8a5a22'; c.lineWidth=4; c.beginPath(); c.moveTo(x+10,y-42); c.quadraticCurveTo(x-22,y,x+10,y+42); c.stroke(); line([[x+10,y-42],h,[x+10,y+42]],'#62405f',1); line([h,[x-14,y]],'#8a5a22',2); }
+  if(prop==='water'){ c.globalAlpha=.6; for(let y=122;y<196;y+=15) line(Array.from({length:21},(_,i)=>[i*10,y+Math.sin(i+time*3+y)*4]),'#8cc7d6',5); c.globalAlpha=1; }
+}
+// musik ceria: marimba, "boing", dan tepukan sintetis
+function note(f,d=.14,type='triangle',to=f,vol=.18,wait=0){
+  if(muted) return;
+  ac=ac||new (window.AudioContext||window.webkitAudioContext)(); ac.resume();
+  const o=ac.createOscillator(), g=ac.createGain(), t=ac.currentTime+wait; o.type=type;
+  o.frequency.setValueAtTime(f,t); o.frequency.exponentialRampToValueAtTime(to,t+d);
+  g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.001,t+d);
+  o.connect(g).connect(ac.destination); o.start(t); o.stop(t+d);
+}
+const TUNE=[523,0,659,784,880,784,659,0,587,0,698,880,1047,880,784,0];
+function beat(n){
+  if(TUNE[n%16]) note(TUNE[n%16],.18);
+  if(n%4===0) note(150,.14,'sine',55,.35);
+  if(n%8===4) note(1800,.05,'square',900,.07);
+  if(n%32===30) note(220,.35,'sine',880,.25);
+}
+const tone=(f,d)=>note(f,d);
+function cheer(text){ if(muted||!window.speechSynthesis) return; const u=new SpeechSynthesisUtterance(text); u.lang='id-ID'; u.pitch=1.6; u.rate=1.1; speechSynthesis.cancel(); speechSynthesis.speak(u); }
+function fanfare(){ [523,659,784,1047,784,1047].forEach((f,i)=>note(f,.25,'triangle',f,.22,i*.14)); cheer('Yeay! Kamu keren banget!'); }
+const fmt=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+function reset(){ running=false; used=0; beatNo=-1; total=Math.min(60,Math.max(1,Math.round(+$('mins').value)||1))*60; $('mins').value=total/60; $('go').textContent='▶ Mulai'; $('clock').textContent=fmt(total); $('fill').style.width='0'; $('coach').textContent='Siap? Tekan Mulai.'; }
+function pick(i){ ex=i; $('exName').textContent=EX[i][0]; $('exTip').textContent=EX[i][5]; [...$('exList').children].forEach((b,j)=>b.classList.toggle('active',i===j)); reset(); }
+EX.forEach((e,i)=>{ const b=document.createElement('button'); b.className='dur-btn'; b.textContent=e[0]; b.onclick=()=>pick(i); $('exList').appendChild(b); });
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{ $('mins').value=b.dataset.m; reset(); });
+$('mins').onchange=reset; $('stop').onclick=reset;
+$('go').onclick=()=>{
+  if(running){ used+=(performance.now()-t0)/1000; running=false; $('go').textContent='▶ Lanjut'; $('coach').textContent='Dijeda. Atur napasmu.'; return; }
+  if(used>=total) reset();
+  running=true; t0=performance.now(); $('go').textContent='⏸ Jeda'; note(220,.3,'sine',880,.25); cheer('Siap, mulai!');
+};
+const CHEER=['Bagus, pertahankan!','Atur napas dengan santai.','Jaga postur tubuhmu.','Kamu hebat, lanjutkan!'];
+(function loop(){
+  const e=running?Math.min(total,used+(performance.now()-t0)/1000):used;
+  draw(e);
+  if(running){
+    const left=Math.ceil(total-e), n=Math.floor(e/.24), say=Math.floor(e/20);
+    $('clock').textContent=fmt(left); $('fill').style.width=e/total*100+'%';
+    $('coach').textContent=CHEER[Math.floor(e/15)%CHEER.length];
+    if(n!==beatNo){ beatNo=n; beat(n); if(left<=5&&n%4===0) note(990,.1); if(n%83===0&&n) cheer(['Ayo semangat!','Kamu pasti bisa!','Sedikit lagi, jagoan!'][say%3]); }
+    if(e>=total){ running=false; used=total; $('go').textContent='▶ Latihan lagi'; $('coach').textContent='🎉 Selesai! Lakukan pendinginan dan minum air.'; fanfare(); }
+  }
+  requestAnimationFrame(loop);
+})();
+pick(0);
+
+const PARTS={
+ 'Bahu':['Mengangkat dan memutar lengan.','Tarik satu lengan menyilang di depan dada, 20 detik.'],
+ 'Dada':['Membantu gerak mendorong.','Kaitkan tangan di belakang punggung, buka dada.'],
+ 'Perut':['Menstabilkan badan.','Berdiri, raih ke atas, condong pelan ke samping.'],
+ 'Punggung':['Menjaga postur dan gerak menarik.','Posisi merangkak, lengkungkan punggung perlahan.'],
+ 'Paha':['Tenaga utama lari dan lompat.','Pegang pergelangan kaki ke arah bokong sambil berpegangan.'],
+ 'Betis':['Mendorong langkah dari tanah.','Dorong tembok dengan satu kaki lurus di belakang.']
+};
+Object.entries(PARTS).forEach(([n,[f,r]])=>{ const b=document.createElement('button'); b.className='dur-btn'; b.textContent=n;
+  b.onclick=()=>{ [...$('parts').children].forEach(x=>x.classList.toggle('active',x===b)); $('partInfo').innerHTML=`<h4>${n}</h4><p><b>Fungsi:</b> ${f}</p><p><b>Peregangan:</b> ${r}</p>`; playSound(500,.06); };
+  $('parts').appendChild(b); });
+
+selectSport('padel');
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  cv.onpointermove=e=>{ const r=cv.getBoundingClientRect(); cv.style.transform=`perspective(700px) rotateY(${((e.clientX-r.left)/r.width-.5)*14}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*14}deg)`; };
+  cv.onpointerleave=()=>cv.style.transform='';
+}
+
+/* ===== judul: huruf jatuh satu per satu ===== */
+(function(){
+  const h=document.querySelector('.hero h1'); let i=0;
+  h.setAttribute('aria-label','Anatomi 10 Detik Olahraga');
+  h.innerHTML=['Anatomi 10 Detik','Olahraga'].map(row=>row.split(' ').map(w=>`<span class="word" aria-hidden="true">${[...w].map(ch=>`<span class="ch" style="--i:${i++}">${ch}</span>`).join('')}</span>`).join(' ')).join('<br>');
+})();
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function burst(x,y,n=14){
+  if(calm) return;
+  for(let i=0;i<n;i++){
+    const d=document.createElement('span'); d.className='spark';
+    d.style.cssText=`left:${x}px;top:${y}px;background:${i%2?'#f06292':'#ffc928'}`; document.body.appendChild(d);
+    const a=i/n*6.28, r=40+Math.random()*60;
+    d.animate([{transform:'scale(1.3)',opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r}px) scale(0)`,opacity:0}],{duration:800,easing:'ease-out'}).onfinish=()=>d.remove();
+  }
+}
+addEventListener('click',e=>{ if(e.target.closest('button,.flip-card,.phase-tab')&&e.clientX) burst(e.clientX,e.clientY); });
+setTimeout(()=>{ const r=document.querySelector('.hero h1').getBoundingClientRect(); [.2,.5,.8].forEach(p=>burst(r.left+r.width*p,r.top+r.height/2,22)); },1300);
+
+/* ===== radar: olahraga utama bisa dipilih ===== */
+const mainSelect=document.getElementById('mainSelect');
+SPORT_KEYS.forEach(k=>mainSelect.add(new Option(SPORTS[k].name,k)));
+const baseRadar=renderRadar;
+renderRadar=()=>{
+  baseRadar(); mainSelect.value=currentSport;
+  const svg=document.getElementById('radarSvg'), NS='http://www.w3.org/2000/svg';
+  svg.querySelectorAll('.dot,.sweep').forEach(x=>x.remove());
+  const add=(tag,attr)=>{ const el=document.createElementNS(NS,tag); for(const k in attr) el.setAttribute(k,attr[k]); svg.appendChild(el); };
+  add('path',{class:'sweep',d:'M200 200 L200 60 A140 140 0 0 1 299 101 Z',fill:'rgba(255,190,60,.25)'});
+  const other=compareSport&&compareSport!==currentSport?compareSport:'';
+  [[currentSport,'#c2567a'],[other,'#d49a16']].forEach(([k,col])=>{
+    if(!k) return;
+    SPORTS[k].radar.forEach((v,i)=>{ const a=i*Math.PI/3-Math.PI/2; add('circle',{class:'dot',cx:200+Math.cos(a)*v*1.4,cy:200+Math.sin(a)*v*1.4,r:5,fill:col}); });
+  });
+  document.getElementById('scores').innerHTML=RADAR_AXES.map((n,i)=>{
+    const a=SPORTS[currentSport].radar[i], b=other&&SPORTS[other].radar[i];
+    return `<div class="score">${n}: ${a}${other?' vs '+b:''}<div style="width:${a}%"></div>${other?`<div style="width:${b}%"></div>`:''}</div>`;
+  }).join('');
+};
+mainSelect.onchange=()=>selectSport(mainSelect.value);
+compareSelect.addEventListener('change',()=>{
+  compareSwitch.classList.toggle('on',!!compareSelect.value); compareSport=compareSelect.value;
+  compareLabel.textContent=compareSport?SPORTS[compareSport].name:'Tidak dibandingkan'; renderRadar();
+});
+renderRadar();
+</script>
+</body>
+</html>
